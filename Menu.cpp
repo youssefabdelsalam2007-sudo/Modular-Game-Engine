@@ -1,10 +1,12 @@
-#include "menu.h"
+#include "Menu.h"
 
 #include <cctype>
 #include <iostream>
 #include <utility>
 
 namespace bgf {
+
+    // ==================== Menu ====================
 
     Menu::Menu(std::string title)
         : title(std::move(title)) {
@@ -35,7 +37,7 @@ namespace bgf {
             std::cout << "\nChoose a game: ";
 
             std::string line;
-            if (!read_answer(line)) {
+            if (!read_answer(line)) {        // input closed (Ctrl+Z / Ctrl+D)
                 std::cout << "\nGoodbye!\n";
                 return;
             }
@@ -49,7 +51,7 @@ namespace bgf {
                 static_cast<char>(std::tolower(static_cast<unsigned char>(choice[0])));
 
             if (choice == "0" || first == 'q') {
-                break;
+                break;                        // clean exit
             }
             if (first == 'h') {
                 print_help();
@@ -87,6 +89,8 @@ namespace bgf {
         wait_for_enter();
         return true;
     }
+
+    // ==================== Display ====================
 
     void Menu::print_banner() const {
         const std::string line(title.size() + 8, '=');
@@ -147,6 +151,8 @@ namespace bgf {
         wait_for_enter();
     }
 
+    // ==================== Input ====================
+
     bool Menu::read_line(std::string& line) {
         return static_cast<bool>(std::getline(std::cin, line));
     }
@@ -181,7 +187,7 @@ namespace bgf {
         try {
             return std::stoi(text);
         }
-        catch (...) {
+        catch (...) {                    // number too large for int
             return -1;
         }
     }

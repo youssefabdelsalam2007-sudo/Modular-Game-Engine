@@ -5,9 +5,11 @@
 namespace bgf {
 
     /**
-     * @brief Plug-in interface for playable games registered in Menu.
+     * @brief The plug-in point of the engine: one interface for every playable game.
      *
-     * Keeps Menu decoupled from concrete game implementations.
+     * Menu only knows this interface, so adding a game never touches the menu code:
+     * write a class that inherits from Game, implement play(), and register an
+     * instance in main().
      */
     class Game {
     public:
@@ -17,7 +19,7 @@ namespace bgf {
         virtual std::string get_description() const = 0;
         virtual std::string get_rules() const = 0;
 
-        // Runs a complete game session.
+        // Runs one complete session: player setup, play, and the result.
         virtual void play() = 0;
     };
 

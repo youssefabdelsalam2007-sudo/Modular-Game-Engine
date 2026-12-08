@@ -150,18 +150,3 @@ optional<bgf::Move<int>> NumericalUI::get_human_move(
     return bgf::Move<int>(x, y, number);
 }
 
-// ================= main =================
-
-int main()
-{
-    auto board = make_shared<NumBoard>();
-    auto ui = make_shared<NumericalUI>();
-
-    auto players = ui->setup_players();
-
-    bgf::GameEngine<int> game(board, players, ui);
-
-    game.run();
-
-    return 0;
-}
