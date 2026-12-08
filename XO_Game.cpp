@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <iostream>
 #include <limits>
+#include <memory>
 
 // ==================== XOBoard ====================
 
@@ -109,7 +110,7 @@ int XOMinimaxPlayer::minimax(bgf::Board<char>& sim_board, int depth, bool is_max
         return best_score;
     }
 }
- 
+
 std::optional<bgf::Move<char>> XOMinimaxPlayer::choose_move() {
     const bgf::Board<char>* board = this->get_board_ptr();
     if (!board) return std::nullopt;
@@ -177,4 +178,52 @@ std::optional<bgf::Move<char>> XOConsoleUI::get_human_move(const bgf::Player<cha
     }
 
     return bgf::Move<char>(x, y, player.get_symbol());
+}
+
+// ==================== XOGame (menu plug-in) ====================
+
+std::string XOGame::get_name() const {
+    return "Classic X-O (3x3)";
+}
+
+std::string XOGame::get_description() const {
+    return "Classic 3x3 Tic-Tac-Toe, two players, human or computer.";
+}
+
+std::string XOGame::get_rules() const {
+    return
+        "The board is 3 x 3. Players take turns placing their symbol (X or O)\n"
+        "in an empty cell. Moves are entered as row then column, from 0 to 2.\n"
+        "\n"
+        "Win:  three of your symbols in a row, a column or a diagonal.\n"
+        "Draw: all nine cells are filled with no winner.\n"
+        "\n"
+        "Player types:\n"
+        "  Human     - you choose every move.\n"
+        "  Random    - the computer picks a random empty cell.\n"
+        "  Smart AI  - the computer plays a full search, so it never loses.";
+}
+
+void XOGame::play() {
+    auto ui = std::make_shared<XOConsoleUI>();
+    auto players = ui->setup_players();
+
+    bool keep_playing = true;
+    while (keep_playing && !std::cin.eof()) {
+        auto board = std::make_shared<XOBoard>();
+        bgf::GameEngine<char> engine(board, players, ui);
+        engine.run();
+
+        if (std::cin.eof()) {
+            break;
+        }
+
+        std::cout << "\nPlay again with the same players? (y/n): ";
+        std::string answer;
+        if (!std::getline(std::cin >> std::ws, answer)) {
+            break;
+        }
+
+        keep_playing = !answer.empty() && (answer[0] == 'y' || answer[0] == 'Y');
+    }
 }

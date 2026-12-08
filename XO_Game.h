@@ -1,7 +1,7 @@
-
 #pragma once
- 
+
 #include "BoardGame_Framework.h" // Your bgf header
+#include "game.h"
 #include <array>
 #include <memory>
 #include <optional>
@@ -41,4 +41,14 @@ public:
 
     std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
     std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override;
+};
+
+// ==================== XOGame (menu plug-in) ====================
+
+class XOGame : public bgf::Game {
+public:
+    std::string get_name() const override;
+    std::string get_description() const override;
+    std::string get_rules() const override;
+    void play() override;
 };
