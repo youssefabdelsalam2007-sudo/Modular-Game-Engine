@@ -1,4 +1,3 @@
-
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -10,4 +9,17 @@ add_executable(Modular_Game_Engine
         game.h
         menu.h
         Menu.cpp
+        Game1.cpp
+        Game1.h
+        SUS_Game.cpp
+        SUS_Game.h
+        FourInARow_Game.cpp
+        FourInARow_Game.h
+        NumericalTicTacToeGame.cpp
+        NumericalTicTacToeGame.h
+        MemoryTicTacToeGame.cpp
+        MemoryTicTacToeGame.h
+        memory_Tic-Tac-toe.h
+        SmartAI_Player.h
+        SmartAI_Player.cpp
 )
