@@ -4,6 +4,8 @@
 #include "NumericalTicTacToeGame.h"
 #include "SUS_Game.h"
 #include "FourInARow_Game.h"
+#include "Misere_Game.h"
+#include "Diamond_Game.h"
 
 #include <iostream>
 #include <limits>
@@ -106,6 +108,8 @@ int main() {
     menu.add_game(std::make_unique<NumericalTicTacToeGame>());
     menu.add_game(std::make_unique<SUSGame>());
     menu.add_game(std::make_unique<FourInARowGame>());
+    menu.add_game(std::make_unique<MisereGame>());
+    menu.add_game(std::make_unique<DiamondGame>());
 
     menu.run();
 
