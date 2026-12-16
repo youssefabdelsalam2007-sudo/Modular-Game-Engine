@@ -37,14 +37,12 @@ bool FourByFourBoard::is_win(const bgf::Player<char>& player) const
         {
             if (board[i][j] != s) continue;
 
-            // أفقي
             if (j + 2 < columns && board[i][j+1] == s && board[i][j+2] == s) return true;
-            // رأسي
             if (i + 2 < rows && board[i+1][j] == s && board[i+2][j] == s) return true;
-            // قطري ↘
+            
             if (i + 2 < rows && j + 2 < columns &&
                 board[i+1][j+1] == s && board[i+2][j+2] == s) return true;
-            // قطري ↙
+            
             if (i + 2 < rows && j - 2 >= 0 &&
                 board[i+1][j-1] == s && board[i+2][j-2] == s) return true;
         }
