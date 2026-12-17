@@ -9,6 +9,8 @@
 #include "FourByFour_Game.h"
 #include "Pyramid_Game.h"
 #include "InfinityTicTacToe.h"
+#include "FiveByFiveTicTacToe.h"
+#include "WordTicTacToe.h"
 
 #include <iostream>
 #include <limits>
@@ -242,6 +244,8 @@ int main() {
     menu.add_game(std::make_unique<FourByFourGame>());
     menu.add_game(std::make_unique<PyramidGame>());
     menu.add_game(std::make_unique<InfinityGame>());
+    menu.add_game(std::make_unique<FiveByFiveTicTacToeGame>());
+    menu.add_game(std::make_unique<WordTicTacToeGame>());
 
     menu.run();
 

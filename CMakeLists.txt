@@ -30,4 +30,8 @@ add_executable(Modular_Game_Engine
         Pyramid_Game.h
         InfinityTicTacToe.cpp
         InfinityTicTacToe.h
+        FiveByFiveTicTacToe.cpp
+        FiveByFiveTicTacToe.h
+        WordTicTacToe.cpp
+        WordTicTacToe.h
 )
