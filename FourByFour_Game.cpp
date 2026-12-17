@@ -129,16 +129,3 @@ optional<bgf::Move<char>> FourByFourUI::get_human_move(const bgf::Player<char>& 
 
     return bgf::Move<char>(tx, ty, player.get_symbol(), fx, fy);
 }
-
-// ================= Main =================
-
-int main()
-{
-    auto board = make_shared<FourByFourBoard>();
-    auto ui = make_shared<FourByFourUI>();
-    auto players = ui->setup_players();
-
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
-    return 0;
-}

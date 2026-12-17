@@ -22,4 +22,12 @@ add_executable(Modular_Game_Engine
         memory_Tic-Tac-toe.h
         SmartAI_Player.h
         SmartAI_Player.cpp
+        Diamond_Game.cpp
+        Misere_Game.cpp
+        FourByFour_Game.cpp
+        FourByFour_Game.h
+        Pyramid_Game.cpp
+        Pyramid_Game.h
+        InfinityTicTacToe.cpp
+        InfinityTicTacToe.h
 )

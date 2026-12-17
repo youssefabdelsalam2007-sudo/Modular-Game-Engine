@@ -237,13 +237,3 @@ std::optional<Move<char>> InfinityUI::get_human_move(const Player<char>& player)
     }
     return Move<char>(x, y, player.get_symbol());
 }
-int main() {
-    auto ui = std::make_shared<InfinityUI>();
-    auto board = std::make_shared<InfinityBoard>();
-
-    auto players = ui->setup_players();
-
-    GameEngine<char> game(board, players, ui);
-    game.run();
-    return 0;
-}
